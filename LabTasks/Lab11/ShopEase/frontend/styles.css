@@ -1,0 +1,46 @@
+
+  :root {
+    --p: #ea580c;
+    --pl: #fff7ed;
+    --nav-border: #fed7aa;
+    --body-bg: #fafaf9;
+    --card-border: #e7e5e4;
+    --footer-bg: #f5f5f4;
+  }
+  body { background: var(--body-bg); font-family: system-ui, -apple-system, sans-serif; color: #1c1917; }
+  .btn-p, a.btn-p, button.btn-p, label.btn-p { background-color: var(--p) !important; background: var(--p) !important; border-color: var(--p) !important; color: #fff !important; border-radius: 8px; font-weight: 600; text-decoration: none; }
+  .btn-p:hover, a.btn-p:hover, button.btn-p:hover, label.btn-p:hover, .btn-p:focus, a.btn-p:focus, button.btn-p:focus, label.btn-p:focus { background-color: #c2410c !important; background: #c2410c !important; border-color: #c2410c !important; color: #fff !important; text-decoration: none; }
+  .btn-op, a.btn-op, button.btn-op, label.btn-op { border: 1.5px solid var(--p) !important; color: var(--p) !important; background-color: transparent !important; border-radius: 8px; font-weight: 600; text-decoration: none; }
+  .btn-op:hover, a.btn-op:hover, button.btn-op:hover, label.btn-op:hover, .btn-op:focus, a.btn-op:focus, button.btn-op:focus, label.btn-op:focus { background-color: var(--pl) !important; background: var(--pl) !important; border-color: var(--p) !important; color: var(--p) !important; text-decoration: none; }
+  .pcard { background: #fff; border: 1px solid var(--card-border); border-radius: 14px; overflow: hidden; transition: transform 0.25s, box-shadow 0.25s; }
+  .pcard:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(0,0,0,0.07); }
+  .pcard-img-wrap { overflow: hidden; position: relative; background: #f5f5f4; }
+  .pcard img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; transition: transform 0.4s ease; }
+  .pcard:hover img { transform: scale(1.07); }
+  .badge-tag { position: absolute; top: 10px; left: 10px; font-size: 0.7rem; font-weight: 700; padding: 4px 8px; border-radius: 6px; text-transform: uppercase; }
+  .cat-card { border-radius: 14px; overflow: hidden; border: 1px solid var(--card-border); background: #fff; transition: transform 0.2s; }
+  .cat-card:hover { transform: translateY(-3px); }
+  .cat-card img { width: 100%; height: 150px; object-fit: cover; }
+  .popup-overlay { display: none; position: fixed; inset: 0; background: rgba(15,23,42,.5); z-index: 1060; place-items: center; }
+  body:has(#c1:checked) #pop1, body:has(#c2:checked) #pop2 { display: grid; }
+  .popup-box { background: #fff; border-radius: 14px; padding: 24px; max-width: 360px; width: 92%; position: relative; }
+  .stars { color: #f59e0b; }
+  .rev-card { background: #fff; border: 1px solid var(--card-border); border-radius: 14px; padding: 20px; }
+  #cart-snackbar {
+    position: fixed;
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: calc(100% - 2rem);
+    z-index: 1100;
+  }
+  #cart-snackbar:not(:empty) {
+    padding: .75rem 1rem;
+    border-radius: .5rem;
+    background: #212529;
+    color: white;
+    box-shadow: 0 .25rem 1rem #0003;
+  }
+
+button:disabled{opacity:.6;cursor:wait} .product-image{width:100%;aspect-ratio:1;object-fit:cover} .cart-image{width:64px;height:64px;object-fit:cover;border-radius:8px} main{min-height:70vh} .notice{position:sticky;top:0;z-index:1030} .quantity{width:80px} .order-overlay{position:fixed;inset:0;background:#0008;z-index:1100;display:grid;place-items:center;padding:20px}
