@@ -1,0 +1,9 @@
+**
+!package.json
+!package-lock.json
+!tsconfig.json
+!scripts/build-client.js
+!frontend/**
+!src/**
+!*.html
+!tests/**

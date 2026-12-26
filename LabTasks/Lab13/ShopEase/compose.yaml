@@ -1,0 +1,44 @@
+x-database: &database
+  PGHOST: db
+  PGPORT: "5432"
+  PGDATABASE: shopease
+  PGUSER: shopease
+  PGPASSWORD: ${SHOP_DB_PASSWORD:?Set SHOP_DB_PASSWORD in .env.docker}
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: shopease
+      POSTGRES_USER: shopease
+      POSTGRES_PASSWORD: ${SHOP_DB_PASSWORD:?Set SHOP_DB_PASSWORD in .env.docker}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "shopease", "-d", "shopease"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  app:
+    image: ${SHOP_IMAGE:-shopease:local}
+    build: .
+    restart: unless-stopped
+    environment: *database
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${SHOP_PORT:-3000}:3000"
+  test:
+    profiles: [test]
+    build:
+      context: .
+      target: test
+    environment: *database
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
